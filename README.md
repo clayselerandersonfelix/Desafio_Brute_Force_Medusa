@@ -18,14 +18,14 @@ O laboratório utiliza o **Kali Linux**, a ferramenta **Medusa** e uma máquina 
 ## 📑 Sumário
 
 - [1. Objetivos do projeto](#-1-objetivos-do-projeto)
-- [2. Tecnologias e ferramentas](#-2-tecnologias-e-ferramentas)
-- [3. Arquitetura do laboratório](#-3-arquitetura-do-laboratório)
-- [4. Preparação do ambiente](#-4-preparação-do-ambiente)
+- [2. Tecnologias e ferramentas](#2-tecnologias-e-ferramentas)
+- [3. Arquitetura do laboratório](#3-arquitetura-do-laboratório)
+- [4. Preparação do ambiente](#4-preparação-do-ambiente)
 - [5. Teste de força bruta no FTP](#-5-teste-de-força-bruta-no-ftp)
 - [6. Teste de força bruta no DVWA](#-6-teste-de-força-bruta-no-dvwa)
 - [7. Enumeração e teste no SMB](#-7-enumeração-e-teste-no-smb)
 - [8. Resultados obtidos](#-8-resultados-obtidos)
-- [9. Recomendações de segurança](#-9-recomendações-de-segurança)
+- [9. Recomendações de segurança](#9-recomendações-de-segurança)
 - [10. Aprendizados](#-10-aprendizados)
 - [11. Evidências do laboratório](#-11-evidências-do-laboratório)
 - [12. Referências](#-12-referências)
@@ -47,7 +47,7 @@ Durante o desenvolvimento foram realizados os seguintes procedimentos:
 - Identificação de credenciais válidas no ambiente de laboratório.
 - Análise de medidas preventivas contra ataques de força bruta.
 
-## 🛠️ 2. Tecnologias e ferramentas
+## 2. Tecnologias e ferramentas
 
 | Tecnologia / Ferramenta | Finalidade |
 |---|---|
@@ -60,7 +60,7 @@ Durante o desenvolvimento foram realizados os seguintes procedimentos:
 | smbclient | Cliente para interação com compartilhamentos SMB |
 | Wordlists | Listas de usuários e senhas para os testes |
 
-## 🖥️ 3. Arquitetura do laboratório
+## 3. Arquitetura do laboratório
 
 O ambiente foi construído utilizando duas máquinas virtuais no VirtualBox, conectadas por uma rede do tipo **Host-Only**.
 
@@ -87,7 +87,7 @@ flowchart LR
 
 A máquina Kali Linux foi utilizada para executar as ferramentas de análise e os testes de autenticação. A máquina Metasploitable 2 disponibilizou os serviços vulneráveis utilizados nos experimentos.
 
-## ⚙️ 4. Preparação do ambiente
+## 4. Preparação do ambiente
 
 Antes de iniciar os testes, foi necessário verificar a comunicação entre as máquinas virtuais.
 
@@ -285,7 +285,7 @@ Os experimentos demonstraram como serviços com mecanismos de autenticação vul
 
 Os resultados reforçam a importância de políticas adequadas de autenticação, controle de acesso e monitoramento dos serviços de rede.
 
-## 🛡️ 9. Recomendações de segurança
+## 9. Recomendações de segurança
 
 Com base nos experimentos realizados, algumas medidas podem reduzir significativamente os riscos relacionados a ataques de força bruta.
 
