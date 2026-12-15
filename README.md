@@ -276,4 +276,4 @@ Desta forma, algumas mitigações podem (e devem) ser implementadas de maneira a
 
 ## Observação
 
-As capturas de tela foram extraídas do documento original e estão na pasta `images/`. Para publicar no GitHub, mantenha o arquivo `README.md` e a pasta `images/` no mesmo diretório do repositório.
+As capturas de tela foram extraídas do documento original e estão na pasta `images/`.
