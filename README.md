@@ -17,21 +17,22 @@ O laboratório utiliza o **Kali Linux**, a ferramenta **Medusa** e uma máquina 
 
 ## 📑 Sumário
 
-- [1. Objetivos do projeto](#-1-objetivos-do-projeto)
-- [2. Tecnologias e ferramentas](#2-tecnologias-e-ferramentas)
-- [3. Arquitetura do laboratório](#3-arquitetura-do-laboratório)
-- [4. Preparação do ambiente](#4-preparação-do-ambiente)
-- [5. Teste de força bruta no FTP](#-5-teste-de-força-bruta-no-ftp)
-- [6. Teste de força bruta no DVWA](#-6-teste-de-força-bruta-no-dvwa)
-- [7. Enumeração e teste no SMB](#-7-enumeração-e-teste-no-smb)
-- [8. Resultados obtidos](#-8-resultados-obtidos)
-- [9. Recomendações de segurança](#9-recomendações-de-segurança)
-- [10. Aprendizados](#-10-aprendizados)
-- [11. Evidências do laboratório](#-11-evidências-do-laboratório)
-- [12. Referências](#-12-referências)
+- [1. 🎯 Objetivos do projeto](#objetivos)
+- [2. 🛠️ Tecnologias e ferramentas](#tecnologias)
+- [3. 🖥️ Arquitetura do laboratório](#arquitetura)
+- [4. ⚙️ Preparação do ambiente](#preparacao)
+- [5. 🔑 Teste de força bruta no FTP](#ftp)
+- [6. 🌐 Teste de força bruta no DVWA](#dvwa)
+- [7. 📁 Enumeração e teste no SMB](#smb)
+- [8. 📊 Resultados obtidos](#resultados)
+- [9. 🛡️ Recomendações de segurança](#seguranca)
+- [10. 🎓 Aprendizados](#aprendizados)
+- [11. 📸 Evidências do laboratório](#evidencias)
+- [12. 📚 Referências](#referencias)
 
 ---
 
+<a id="objetivos"></a>
 ## 🎯 1. Objetivos do projeto
 
 O objetivo principal deste laboratório é demonstrar, de maneira prática, como ferramentas de auditoria podem ser utilizadas para avaliar a segurança dos mecanismos de autenticação.
@@ -47,7 +48,8 @@ Durante o desenvolvimento foram realizados os seguintes procedimentos:
 - Identificação de credenciais válidas no ambiente de laboratório.
 - Análise de medidas preventivas contra ataques de força bruta.
 
-## 2. Tecnologias e ferramentas
+<a id="tecnologias"></a>
+## 🛠️ 2. Tecnologias e ferramentas
 
 | Tecnologia / Ferramenta | Finalidade |
 |---|---|
@@ -60,7 +62,8 @@ Durante o desenvolvimento foram realizados os seguintes procedimentos:
 | smbclient | Cliente para interação com compartilhamentos SMB |
 | Wordlists | Listas de usuários e senhas para os testes |
 
-## 3. Arquitetura do laboratório
+<a id="arquitetura"></a>
+## 🖥️ 3. Arquitetura do laboratório
 
 O ambiente foi construído utilizando duas máquinas virtuais no VirtualBox, conectadas por uma rede do tipo **Host-Only**.
 
@@ -87,7 +90,8 @@ flowchart LR
 
 A máquina Kali Linux foi utilizada para executar as ferramentas de análise e os testes de autenticação. A máquina Metasploitable 2 disponibilizou os serviços vulneráveis utilizados nos experimentos.
 
-## 4. Preparação do ambiente
+<a id="preparacao"></a>
+## ⚙️ 4. Preparação do ambiente
 
 Antes de iniciar os testes, foi necessário verificar a comunicação entre as máquinas virtuais.
 
@@ -101,6 +105,7 @@ A resposta positiva ao comando confirmou a conectividade entre a máquina de tes
 
 Os experimentos foram realizados separadamente para cada serviço, utilizando listas de usuários e senhas específicas.
 
+<a id="ftp"></a>
 ## 🔑 5. Teste de força bruta no FTP
 
 O primeiro experimento teve como objetivo avaliar a autenticação do serviço FTP disponibilizado pela máquina Metasploitable 2.
@@ -139,6 +144,7 @@ medusa -h 192.168.56.102 -U users.txt -P pass.txt -M ftp -t 6
 
 O Medusa realizou as tentativas de autenticação utilizando as combinações disponíveis nas listas.
 
+<a id="dvwa"></a>
 ## 🌐 6. Teste de força bruta no DVWA
 
 O segundo experimento foi realizado na aplicação **Damn Vulnerable Web Application (DVWA)**, disponibilizada pela máquina Metasploitable 2.
@@ -209,6 +215,7 @@ Durante o experimento, o Medusa identificou a combinação de credenciais:
 
 O resultado foi validado por meio de uma tentativa de autenticação na aplicação DVWA.
 
+<a id="smb"></a>
 ## 📁 7. Enumeração e teste no SMB
 
 O terceiro experimento foi direcionado ao serviço **SMB (Server Message Block)**, utilizado para compartilhamento de arquivos e recursos em redes.
@@ -271,6 +278,7 @@ smbclient -L //192.168.56.102 -U msfadmin
 
 Esse procedimento permitiu verificar a possibilidade de interação com o serviço SMB utilizando as credenciais identificadas.
 
+<a id="resultados"></a>
 ## 📊 8. Resultados obtidos
 
 Os experimentos demonstraram como serviços com mecanismos de autenticação vulneráveis podem ser avaliados por meio de ferramentas automatizadas.
@@ -285,7 +293,8 @@ Os experimentos demonstraram como serviços com mecanismos de autenticação vul
 
 Os resultados reforçam a importância de políticas adequadas de autenticação, controle de acesso e monitoramento dos serviços de rede.
 
-## 9. Recomendações de segurança
+<a id="seguranca"></a>
+## 🛡️ 9. Recomendações de segurança
 
 Com base nos experimentos realizados, algumas medidas podem reduzir significativamente os riscos relacionados a ataques de força bruta.
 
@@ -315,6 +324,7 @@ Com base nos experimentos realizados, algumas medidas podem reduzir significativ
 - Utilizar ferramentas de análise de vulnerabilidades.
 - Considerar soluções de detecção, como honeypots, para identificar atividades suspeitas.
 
+<a id="aprendizados"></a>
 ## 🎓 10. Aprendizados
 
 A realização deste laboratório proporcionou experiência prática em diferentes aspectos da segurança da informação.
@@ -333,6 +343,7 @@ Entre os principais aprendizados, destaco:
 
 O projeto também reforçou a importância de compreender as técnicas utilizadas em ataques para desenvolver estratégias mais eficientes de prevenção, detecção e resposta a incidentes.
 
+<a id="evidencias"></a>
 ## 📸 11. Evidências do laboratório
 
 A seguir estão organizadas as evidências visuais dos procedimentos realizados durante o laboratório.
@@ -383,6 +394,7 @@ As imagens estão armazenadas no diretório `images/` deste repositório.
 
 ![Evidência 13](images/evidencia_13.png)
 
+<a id="referencias"></a>
 ## 📚 12. Referências
 
 - [VirtualBox — Downloads](https://www.virtualbox.org/wiki/Downloads)
